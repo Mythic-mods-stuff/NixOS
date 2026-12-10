@@ -15,7 +15,17 @@
   };
 
   home.file = {
-    ".bashrc".source = ./dorfiles/.bashrc;
+    #".bashrc".source = ./dotfiles/.bashrc;
+    #".bash_profile".source = ./dotfiles/.bash_profile;
+  };
+  
+  programs.bash = {
+      enable = true;
+     
+      shellAliases = {
+        c = "clear";
+        ll = "ls -la";
+      };
   };
 
   home.sessionVariables = {
