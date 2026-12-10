@@ -1,34 +1,35 @@
 { config, pkgs, ... }:
 {
-  environment.systemPackages = [
+  #environment.systemPackages = [
      # CLI-tools
-     pkgs.fetch
-     pkgs.fastfetch
-     pkgs.cowsay
-     pkgs.figlet
-     pkgs.sl
-     pkgs.cmatrix
-     pkgs.viu
-     pkgs.udisks
+     #pkgs.fetch
+     #pkgs.fastfetch
+     #pkgs.cowsay
+     ##pkgs.figlet
+     #pkgs.sl
+     #pkgs.cmatrix
+     #pkgs.viu
+     #pkgs.udisks
 
      # Neovim
-     pkgs.neovim
-     pkgs.tree-sitter
+     #pkgs.neovim
+     #pkgs.tree-sitter
      
      # Develpoment
-     pkgs.git
-     pkgs.ripgrep
+     #pkgs.git
+     #pkgs.ripgrep
 
      # Other Stuff
-     pkgs.fd
-     pkgs.gcc
-  ];
+     #pkgs.fd
+     #pkgs.gcc
+  #];
 
   services.udisks2.enable = true;
 
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./modules/packages.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
