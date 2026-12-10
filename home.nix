@@ -15,17 +15,16 @@
   };
 
   home.file = {
-    #".bashrc".source = ./dotfiles/.bashrc;
-    #".bash_profile".source = ./dotfiles/.bash_profile;
   };
   
   programs.bash = {
       enable = true;
      
-      shellAliases = {
-        c = "clear";
-        ll = "ls -la";
-      };
+    shellAliases = {
+      c = "clear";
+      ll = "ls -la";
+      l1 = "ls -1";
+    };
   };
 
   home.sessionVariables = {
