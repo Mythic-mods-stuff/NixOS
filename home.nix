@@ -15,10 +15,11 @@
   };
 
   home.file = {
+    ".bashrc".source = ./dorfiles/.bashrc;
   };
 
   home.sessionVariables = {
-    EDITOR = "nvim";
+    EDITOR = "neovim";
   };
 
   programs.home-manager.enable = true;
