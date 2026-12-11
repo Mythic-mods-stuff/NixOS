@@ -40,6 +40,8 @@
   networking.hostName = "nixos"; # Define your hostname.
 
   networking.networkmanager.enable = true;
+  networking.networkmanager.wifi.backend = "iwd";
+  networking.wireless.iwd.enable = true;
 
   time.timeZone = "Europe/Berlin";
 
@@ -59,10 +61,11 @@
 
   services.xserver.xkb = {
     layout = "de";
-    variant = "";
+    variant = "nodeadkeys";
+    options = "lv3:ralt_switch";
   };
 
-  console.keyMap = "de";
+  #console.keyMap = "de";
 
   users.users."user" = {
     isNormalUser = true;
@@ -84,5 +87,6 @@
   system.stateVersion = "26.05";
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
+  
+  console.useXkbConfig = true;
 }
