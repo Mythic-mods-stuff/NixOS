@@ -3,11 +3,11 @@
 
   services.udisks2.enable = true;
 
-  imports =
-    [
-      ./hardware-configuration.nix
-      ./modules/packages.nix
-    ];
+  imports = [
+    ./modules/hyprland/hyprland.nix
+    ./hardware-configuration.nix
+    ./modules/packages.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
