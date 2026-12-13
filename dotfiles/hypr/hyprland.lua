@@ -80,6 +80,7 @@ hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("kitty --class otter --title otter-laun
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + SHIFT + SPACE", hl.dsp.exec_cmd("qs ipc call root toggleLauncher"))
 hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("qs ipc call root openLogoutMenu"))
+hl.bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd("helium"))
 
 -- Window controls.
 hl.bind("SUPER + Q", hl.dsp.window.close())
