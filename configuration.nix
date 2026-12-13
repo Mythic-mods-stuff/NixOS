@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 {
   services.udisks2.enable = true;
-
+  services.upower.enable = true;
+  
   imports = [
     ./modules/hyprland/hyprland.nix
     ./hardware-configuration.nix

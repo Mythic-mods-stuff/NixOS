@@ -1,0 +1,18 @@
+# Wofi application launcher — Catppuccin Mocha
+# This config is loaded by ~/.config/wofi/config.
+
+show=drun
+prompt=Search applications
+width=620
+height=480
+location=center
+layer=overlay
+matching=fuzzy
+insensitive=true
+allow_images=true
+image_size=40
+hide_scroll=true
+dynamic_lines=true
+close_on_focus_loss=true
+gtk_dark=true
+term=kitty

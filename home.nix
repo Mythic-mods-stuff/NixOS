@@ -3,6 +3,7 @@
 {
   imports = [
     ./modules/hyprland/hyprland-home.nix
+    ./modules/wofi.nix
   ];
 
   home.username = "user";
