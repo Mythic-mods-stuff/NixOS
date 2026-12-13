@@ -2,7 +2,7 @@
 # Run typed commands/apps by default. The app menu is only used on an empty prompt
 # or when the user explicitly enters the "app" prefix.
 default_module = "run"
-empty_module = "app"
+empty_module = "t"
 exec_cmd = "bash -c"
 vi_mode = false
 esc_to_abort = true
@@ -42,6 +42,12 @@ description = "run an application or command"
 prefix = "run"
 cmd = "hyprctl dispatch exec \"{}\""
 with_argument = true
+unbind_proc = true
+
+[[modules]]
+description = "open kitty"
+prefix = "t"
+cmd = "kitty"
 unbind_proc = true
 
 # Empty prompt or explicit `app` opens the desktop application menu.
