@@ -1,87 +1,116 @@
-{ config, pkgs, lib, ... }:
-
 {
-  home.packages = [
-    pkgs.kitty
-    pkgs.wofi
-    pkgs.waybar
-  ];
+  config,
+  pkgs,
+  otterLauncher,
+  heliumPackage,
+  voidbarConfig,
+  ...
+}:
+let
+  # Copy VoidBar into the Nix store, then remove the upstream author's
+  # personal app shortcuts and expose one extra IPC method for a keybind.
+  voidbarPatched = pkgs.runCommand "voidbar-config" { } ''
+    mkdir -p "$out"
+    cp -R ${voidbarConfig}/. "$out/"
+    chmod -R u+w "$out"
+
+    cp ${../../dotfiles/quickshell/Bar/Launcher.qml} "$out/Bar/Launcher.qml"
+
+    substituteInPlace "$out/Services/IpcManager.qml" \
+      --replace-fail \
+        'function disableTabletMode(): void {' \
+        "function toggleLauncher(): void {
+      root.toggleLauncher();
+    }
+
+    function disableTabletMode(): void {"
+
+    substituteInPlace "$out/Bar/Time.qml" \
+      --replace-fail 'hl.dsp.exit()' 'exit'
+  '';
+in
+{
+  home.packages = [ heliumPackage ] ++ (with pkgs; [
+    otterLauncher
+    quickshell
+    hyprlock
+    wofi
+    playerctl
+    wireplumber
+    pavucontrol
+    brightnessctl
+    grim
+    slurp
+    wl-clipboard
+    xdg-utils
+    nerd-fonts.fira-mono
+    neovim
+  ]);
+
+  fonts.fontconfig.enable = true;
 
   programs.kitty = {
     enable = true;
     settings = {
+      font_family = "FiraMono Nerd Font Mono";
+      font_size = 11;
+      background = "#1e1e2e";
+      foreground = "#cdd6f4";
+      cursor = "#f5e0dc";
+      selection_background = "#585b70";
+      selection_foreground = "#cdd6f4";
+      color0 = "#45475a";
+      color1 = "#f38ba8";
+      color2 = "#a6e3a1";
+      color3 = "#f9e2af";
+      color4 = "#89b4fa";
+      color5 = "#cba6f7";
+      color6 = "#94e2d5";
+      color7 = "#bac2de";
+      color8 = "#585b70";
+      color9 = "#f38ba8";
+      color10 = "#a6e3a1";
+      color11 = "#f9e2af";
+      color12 = "#89b4fa";
+      color13 = "#cba6f7";
+      color14 = "#94e2d5";
+      color15 = "#cdd6f4";
+      background_opacity = "0.94";
+      window_padding_width = 9;
+      scrollbar = "never";
       remember_window_size = false;
+      remember_window_position = false;
+      confirm_os_window_close = 0;
+      enable_audio_bell = false;
+      cursor_shape = "beam";
+      cursor_trail = 1;
+      cursor_trail_start_threshold = 1;
+      cursor_trail_color = "#cba6f7";
+    };
+    keybindings = {
+      "ctrl+backspace" = "send_text all \\x17";
     };
   };
 
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "lua";
+
+    # Hyprland is enabled by the existing NixOS module in
+    # modules/hyprland/hyprland.nix. Reuse that exact system package/portal.
+    package = null;
+    portalPackage = null;
+
     xwayland.enable = true;
     systemd.enable = true;
 
-    settings = {
-      monitor = {
-        output = "";
-        mode = "preferred";
-        position = "auto";
-        scale = 1;
-      };
+    extraConfig = builtins.readFile ../../dotfiles/hypr/hyprland.lua;
+  };
 
-      on = {
-        _args = [
-          "hyprland.start"
-          (lib.generators.mkLuaInline ''
-            function()
-              hl.exec_cmd("waybar")
-            end
-          '')
-        ];
-      };
-    };
-
-    extraConfig = ''
-      hl.config({
-        general = {
-          layout = "dwindle",
-          gaps_in = 5,
-          gaps_out = 10,
-          border_size = 2,
-        },
-        dwindle = {
-          preserve_split = true,
-        },
-        misc = {
-          on_focus_under_fullscreen = 2,
-        },
-        input = {
-          kb_layout = "de",
-          kb_variant = "nodeadkeys",
-        },
-      })
-
-      -- App & window controls
-      hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("kitty"))
-      hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("wofi --show drun"))
-      hl.bind("SUPER + Q", hl.dsp.window.close())
-      hl.bind("SUPER + M", hl.dsp.exit())
-      hl.bind("SUPER + 0", hl.dsp.window.float({ action = "toggle" }))
-      hl.bind("SUPER + F", hl.dsp.window.fullscreen())
-
-      -- Switch focus between windows (SUPER + Arrow keys)
-      hl.bind("SUPER + left", hl.dsp.focus({ direction = "left" }))
-      hl.bind("SUPER + right", hl.dsp.focus({ direction = "right" }))
-      hl.bind("SUPER + up", hl.dsp.focus({ direction = "up" }))
-      hl.bind("SUPER + down", hl.dsp.focus({ direction = "down" }))
-
-      -- Move windows around the layout (SUPER + SHIFT + Arrow keys)
-      hl.bind("SUPER + SHIFT + left", hl.dsp.window.move({ direction = "left" }))
-      hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
-      hl.bind("SUPER + SHIFT + up", hl.dsp.window.move({ direction = "up" }))
-      hl.bind("SUPER + SHIFT + down", hl.dsp.window.move({ direction = "down" }))
-
-      -- Mouse drag & resize
-      hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
-      hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
-    '';
+  xdg.configFile = {
+    "otter-launcher/config.toml".source = ../../dotfiles/otter-launcher/config.toml;
+    "hyprlock/hyprlock.conf".source = ../../dotfiles/hyprlock/hyprlock.conf;
+    "hyprlock/mocha.conf".source = ../../dotfiles/hyprlock/mocha.conf;
+    "quickshell".source = voidbarPatched;
   };
 }

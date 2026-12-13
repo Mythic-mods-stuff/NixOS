@@ -7,23 +7,19 @@
 
   home.username = "user";
   home.homeDirectory = "/home/user";
-
   home.stateVersion = "26.11";
 
-  home.packages = [
-  ];
+  home.packages = [ ];
 
   xdg.configFile."nvim" = {
     source = ./dotfiles/nvim;
-	  recursive = true;
+    recursive = true;
   };
 
-  home.file = {
-  };
-  
+  home.file = { };
+
   programs.bash = {
-      enable = true;
-     
+    enable = true;
     shellAliases = {
       c = "clear";
       ll = "ls -la";
