@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  # Keep Wofi managed by Home Manager and deploy the repository dotfiles.
   home.packages = [ pkgs.wofi ];
 
   xdg.configFile = {
