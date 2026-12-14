@@ -4,7 +4,7 @@
   imports = [
     ./modules/hyprland/hyprland-home.nix
     ./modules/wofi.nix
-    ./modules/hyprland/hyprpaper.nix^
+    ./modules/hyprland/hyprpaper.nix
   ];
 
   home.username = "user";
