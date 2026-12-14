@@ -1,10 +1,10 @@
 { config, pkgs, ... }:
-
 {
   imports = [
     ./modules/hyprland/hyprland-home.nix
     ./modules/wofi.nix
     ./modules/hyprland/hyprpaper.nix
+    ./dotfiles/bash/bash.nix
   ];
 
   home.username = "user";
@@ -19,15 +19,6 @@
   };
 
   home.file = { };
-
-  programs.bash = {
-    enable = true;
-    shellAliases = {
-      c = "clear";
-      ll = "ls -la";
-      l1 = "ls -1";
-    };
-  };
 
   home.sessionVariables = {
     EDITOR = "neovim";
