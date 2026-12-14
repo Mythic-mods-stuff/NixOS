@@ -5,7 +5,6 @@
     ./modules/hyprland/hyprland-home.nix
     ./modules/wofi.nix
     ./modules/hyprland/hyprpaper.nix
-    ./modules/home/cursor.nix
   ];
 
   home.username = "user";

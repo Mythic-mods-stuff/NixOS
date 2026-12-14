@@ -67,6 +67,17 @@ in
 
   fonts.fontconfig.enable = true;
 
+  home.pointerCursor = {
+    enable = true;
+
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
+    size = 24;
+
+    hyprcursor.enable = true;
+    gtk.enable = true;
+  };
+
   programs.kitty = {
     enable = true;
     settings = {
