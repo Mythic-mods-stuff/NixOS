@@ -9,20 +9,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Helium Browser packaged as a Nix flake.
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Otter Launcher is built from its upstream flake.
     otter-launcher = {
       url = "github:kuokuo123/otter-launcher";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
 
-    # VoidBar's QML source is a plain source input, not a NixOS system config.
     voidbar = {
       url = "git+https://git.voidarc.co.uk/voidarc/quickshell";
       flake = false;

@@ -8,7 +8,6 @@ import "../Color.js" as Colors
 import "../Components/"
 import "../Services/"
 
-// Generic radial launcher: applications and destinations, with no author-specific shortcuts.
 Item {
   id: root
 
@@ -26,7 +25,6 @@ Item {
       },
     },
     {
-      // Web icon opens Helium directly.
       icon: "󰖟",
       color: Colors.green,
       action: function () {

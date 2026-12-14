@@ -1,6 +1,4 @@
 [general]
-# Run typed commands/apps by default. The app menu is only used on an empty prompt
-# or when the user explicitly enters the "app" prefix.
 default_module = "run"
 empty_module = "app"
 exec_cmd = "bash -c"
@@ -36,7 +34,6 @@ prefix_padding = 3
 scrollbar = true
 padding = [0, 0, 0, 2]
 
-# Anything typed without a prefix is sent to Hyprland as an application/command.
 [[modules]]
 description = "run an application or command"
 prefix = "run"
@@ -44,7 +41,6 @@ cmd = "hyprctl dispatch exec \"{}\""
 with_argument = true
 unbind_proc = true
 
-# Empty prompt or explicit `app` opens the desktop application menu.
 [[modules]]
 description = "applications menu"
 prefix = "app"

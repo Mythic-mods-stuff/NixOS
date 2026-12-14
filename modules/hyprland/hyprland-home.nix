@@ -7,8 +7,6 @@
   ...
 }:
 let
-  # Copy VoidBar into the Nix store, then apply local launcher and
-  # compatibility patches without modifying the upstream flake input.
   voidbarPatched = pkgs.runCommand "voidbar-config" { } ''
     mkdir -p "$out"
     cp -R ${voidbarConfig}/. "$out/"
@@ -28,7 +26,6 @@ let
     substituteInPlace "$out/Bar/Time.qml" \
       --replace-fail 'hl.dsp.exit()' 'exit'
 
-    # Prefer an active adapter (including Ethernet) over an inactive device.
     substituteInPlace "$out/Services/NetworkManager.qml" \
       --replace-fail \
         'property NetworkDevice defaultAdapter: Networking.devices.values[0] || null' \
@@ -40,7 +37,6 @@ let
       return devices[0] || null;
     }'
 
-    # Show network status for any active adapter, not only Wi-Fi.
     substituteInPlace "$out/Bar/Network.qml" \
       --replace-fail \
         'forceHidden: !NetworkManager.connectedWifi' \
@@ -125,8 +121,6 @@ in
     enable = true;
     configType = "lua";
 
-    # Hyprland is enabled by the existing NixOS module in
-    # modules/hyprland/hyprland.nix. Reuse that exact system package/portal.
     package = null;
     portalPackage = null;
 
