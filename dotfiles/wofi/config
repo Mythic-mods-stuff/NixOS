@@ -1,6 +1,3 @@
-# Wofi application launcher — Catppuccin Mocha
-# This config is loaded by ~/.config/wofi/config.
-
 show=drun
 prompt=Search applications
 width=620
