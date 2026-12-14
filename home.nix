@@ -5,6 +5,7 @@
     ./modules/wofi.nix
     ./modules/hyprland/hyprpaper.nix
     ./dotfiles/bash/bash.nix
+    ./modules/home/codex-cli.nix
   ];
 
   home.username = "user";
