@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
   environment.systemPackages = [
-    pkgs.python
+    pkgs.vscode-langservers-extracted
   ];
 }
