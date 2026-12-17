@@ -2,7 +2,7 @@
 {
   services.udisks2.enable = true;
   services.upower.enable = true;
-  
+
   imports = [
     ./modules/hyprland/hyprland.nix
     ./hardware-configuration.nix
@@ -43,15 +43,21 @@
   users.users."user" = {
     isNormalUser = true;
     description = "user";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
+    packages = [ ];
   };
 
   nixpkgs.config.allowUnfree = true;
 
   system.stateVersion = "26.05";
-  
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   console.useXkbConfig = true;
 }

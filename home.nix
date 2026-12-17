@@ -6,6 +6,7 @@
     ./modules/hyprland/hyprpaper.nix
     ./dotfiles/bash/bash.nix
     ./modules/home/codex-cli.nix
+    ./modules/home/lsp
   ];
 
   home.username = "user";
