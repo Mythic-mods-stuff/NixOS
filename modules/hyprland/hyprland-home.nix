@@ -7,8 +7,6 @@
   ...
 }:
 let
-  # Keep the existing media-key behavior, enforce a 100% audio ceiling,
-  # and notify Quickshell with the resulting hardware/software level.
   osdControl = pkgs.writeShellScriptBin "system-osd-control" ''
     set -euo pipefail
 
@@ -63,48 +61,52 @@ let
   '';
 
   voidbarPatched = pkgs.runCommand "voidbar-config" { } ''
-    mkdir -p "$out"
-    cp -R ${voidbarConfig}/. "$out/"
-    chmod -R u+w "$out"
+      mkdir -p "$out"
+      cp -R ${voidbarConfig}/. "$out/"
+      chmod -R u+w "$out"
 
-    cp ${../../dotfiles/quickshell/Bar/Launcher.qml} "$out/Bar/Launcher.qml"
-    cp ${../../dotfiles/quickshell/OSD.qml} "$out/OSD.qml"
+      cp ${../../dotfiles/quickshell/Bar/Launcher.qml} "$out/Bar/Launcher.qml"
+      cp ${../../dotfiles/quickshell/OSD.qml} "$out/OSD.qml"
 
-    substituteInPlace "$out/shell.qml" \
-      --replace-fail 'Bar {}' 'Bar {}
-  OSD {}'
+      substituteInPlace "$out/shell.qml" \
+        --replace-fail 'Bar {}' 'Bar {}
+    OSD {}'
 
-    substituteInPlace "$out/Services/IpcManager.qml" \
-      --replace-fail \
-        'function disableTabletMode(): void {' \
-        "function toggleLauncher(): void {
-      root.toggleLauncher();
-    }
-
-    function disableTabletMode(): void {"
-
-    substituteInPlace "$out/Bar/Time.qml" \
-      --replace-fail 'hl.dsp.exit()' 'exit'
-
-    substituteInPlace "$out/Services/NetworkManager.qml" \
-      --replace-fail \
-        'property NetworkDevice defaultAdapter: Networking.devices.values[0] || null' \
-        'property NetworkDevice defaultAdapter: {
-      const devices = Networking.devices.values;
-      for (const device of devices) {
-        if (device.connected) return device;
+      substituteInPlace "$out/Services/IpcManager.qml" \
+        --replace-fail \
+          'function disableTabletMode(): void {' \
+          "function toggleLauncher(): void {
+        root.toggleLauncher();
       }
-      return devices[0] || null;
-    }'
 
-    substituteInPlace "$out/Bar/Network.qml" \
-      --replace-fail \
-        'forceHidden: !NetworkManager.connectedWifi' \
-        'forceHidden: !NetworkManager.defaultAdapter || !NetworkManager.defaultAdapter.connected'
+      function disableTabletMode(): void {"
+
+      substituteInPlace "$out/Bar/Time.qml" \
+        --replace-fail 'hl.dsp.exit()' 'exit'
+
+      substituteInPlace "$out/Services/NetworkManager.qml" \
+        --replace-fail \
+          'property NetworkDevice defaultAdapter: Networking.devices.values[0] || null' \
+          'property NetworkDevice defaultAdapter: {
+        const devices = Networking.devices.values;
+        for (const device of devices) {
+          if (device.connected) return device;
+        }
+        return devices[0] || null;
+      }'
+
+      substituteInPlace "$out/Bar/Network.qml" \
+        --replace-fail \
+          'forceHidden: !NetworkManager.connectedWifi' \
+          'forceHidden: !NetworkManager.defaultAdapter || !NetworkManager.defaultAdapter.connected'
   '';
 in
 {
-  home.packages = [ heliumPackage osdControl ] ++ (with pkgs; [
+  home.packages = [
+    heliumPackage
+    osdControl
+  ]
+  ++ (with pkgs; [
     otterLauncher
     quickshell
     hyprlock
@@ -119,6 +121,7 @@ in
     xdg-utils
     nerd-fonts.fira-mono
     neovim
+    obs-studio
   ]);
 
   fonts.fontconfig.enable = true;
