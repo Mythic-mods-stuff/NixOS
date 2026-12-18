@@ -7,12 +7,72 @@
   ...
 }:
 let
+  # Keep the existing media-key behavior, enforce a 100% audio ceiling,
+  # and notify Quickshell with the resulting hardware/software level.
+  osdControl = pkgs.writeShellScriptBin "system-osd-control" ''
+    set -euo pipefail
+
+    action="''${1:-}"
+
+    case "$action" in
+      volume-up)
+        wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+        ;;
+      volume-down)
+        wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%-
+        ;;
+      volume-mute)
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+        ;;
+      brightness-up)
+        brightnessctl set +5%
+        ;;
+      brightness-down)
+        brightnessctl set 5%-
+        ;;
+      *)
+        echo "Usage: system-osd-control {volume-up|volume-down|volume-mute|brightness-up|brightness-down}" >&2
+        exit 2
+        ;;
+    esac
+
+    case "$action" in
+      volume-*)
+        state="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
+        level="$(printf '%s\n' "$state" | awk '{ value = ($2 * 100) + 0.5; if (value < 0) value = 0; if (value > 100) value = 100; printf "%d", value }')"
+
+        muted=false
+        if [[ "$state" == *"[MUTED]"* ]]; then
+          muted=true
+        fi
+
+        # Do not fail the keybind if Quickshell is restarting.
+        qs ipc call osd showVolume "$level" "$muted" >/dev/null 2>&1 || true
+        ;;
+      brightness-*)
+        # brightnessctl machine output is: device,class,current,percent,max.
+        # The percentage is field 4; field 5 is the raw maximum value.
+        level="$(brightnessctl -m | awk -F, 'NR == 1 { gsub(/%/, "", $4); print $4; exit }')"
+        if [[ -z "$level" ]]; then
+          level=0
+        fi
+
+        qs ipc call osd showBrightness "$level" >/dev/null 2>&1 || true
+        ;;
+    esac
+  '';
+
   voidbarPatched = pkgs.runCommand "voidbar-config" { } ''
     mkdir -p "$out"
     cp -R ${voidbarConfig}/. "$out/"
     chmod -R u+w "$out"
 
     cp ${../../dotfiles/quickshell/Bar/Launcher.qml} "$out/Bar/Launcher.qml"
+    cp ${../../dotfiles/quickshell/OSD.qml} "$out/OSD.qml"
+
+    substituteInPlace "$out/shell.qml" \
+      --replace-fail 'Bar {}' 'Bar {}
+  OSD {}'
 
     substituteInPlace "$out/Services/IpcManager.qml" \
       --replace-fail \
@@ -44,7 +104,7 @@ let
   '';
 in
 {
-  home.packages = [ heliumPackage ] ++ (with pkgs; [
+  home.packages = [ heliumPackage osdControl ] ++ (with pkgs; [
     otterLauncher
     quickshell
     hyprlock
