@@ -44,8 +44,9 @@
     isNormalUser = true;
     description = "user";
     extraGroups = [
-      "networkmanager"
+      "netwokmanager"
       "wheel"
+      "dialout"
     ];
     packages = [ ];
   };
@@ -60,4 +61,24 @@
   ];
 
   console.useXkbConfig = true;
+
+  programs.dconf.enable = true;
+
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-hyprland
+    ];
+
+    config.hyprland = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+
+      "org.freedesktop.impl.portal.Settings" = "gtk";
+    };
+  };
 }
