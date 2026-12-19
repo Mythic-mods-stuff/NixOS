@@ -60,6 +60,15 @@
     "flakes"
   ];
 
+  hardware.enableRedistributableFirmware = true;
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  services.blueman.enable = true;
+
   console.useXkbConfig = true;
 
   programs.dconf.enable = true;
